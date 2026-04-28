@@ -1,0 +1,117 @@
+.buscar-header {
+  margin-bottom: 1.5rem;
+}
+
+.buscar-input-wrapper {
+  position: relative;
+  max-width: 500px;
+}
+
+.buscar-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  transition: all 0.2s;
+  min-height: 48px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.buscar-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.buscar-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  stroke: var(--text-secondary);
+}
+
+.buscar-resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.buscar-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.buscar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.buscar-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.buscar-card-nombre {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.buscar-card-edad {
+  background: var(--bg-primary);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.buscar-card-info {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.buscar-card-info-item {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.buscar-card-info-label {
+  color: var(--text-secondary);
+  min-width: 120px;
+}
+
+.buscar-card-info-value {
+  color: var(--text-primary);
+}
+
+.buscar-sin-resultados {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+
+.buscar-sin-resultados p {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .buscar-resultados {
+    grid-template-columns: 1fr;
+  }
+
+  .buscar-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}

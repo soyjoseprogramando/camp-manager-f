@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Campistas</title>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/sidebar.css">
+  <link rel="stylesheet" href="/src/styles/campistas.css">
+  <link rel="stylesheet" href="/src/styles/asistencia.css">
+  <link rel="stylesheet" href="/src/styles/buscar.css">
+  <script>
+    // Aplicar tema antes de renderizar para evitar flash
+    (function() {
+      const temaGuardado = localStorage.getItem('theme');
+      if (temaGuardado) {
+        if (temaGuardado === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } else {
+        const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (prefiereOscuro) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="sidebar"></div>
+    <main id="main-content">
+      <header class="mobile-header">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <h1>Gestión de Campistas</h1>
+      </header>
+      <div id="content-area"></div>
+    </main>
+  </div>
+  <div id="modal-overlay" class="modal-overlay"></div>
+  <div id="modal-container" class="modal-container"></div>
+  <div id="toast-container"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
